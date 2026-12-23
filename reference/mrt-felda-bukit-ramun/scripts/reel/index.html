@@ -1,0 +1,25 @@
+<!doctype html><body style="margin:0"><script type="module">
+import * as T from './three.module.min.js';
+const W=1080,H=1920, man=await(await fetch('scene.json')).json(), buf=await(await fetch('scene.bin')).arrayBuffer();
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); document.body.append(r.domElement);
+r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; r.toneMapping=T.AgXToneMapping; r.toneMappingExposure=1.3;
+const s=new T.Scene(), g=document.createElement('canvas'); g.width=4; g.height=512; const x=g.getContext('2d'), l=x.createLinearGradient(0,0,0,512); l.addColorStop(0,'#efc98f'); l.addColorStop(.55,'#f6e2bd'); l.addColorStop(1,'#ebbd7c'); x.fillStyle=l; x.fillRect(0,0,4,512);
+const env=new T.Scene(); env.add(new T.Mesh(new T.SphereGeometry(50,32,16),new T.ShaderMaterial({side:1,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float h=normalize(p).z;vec3 c=h>0.?mix(vec3(1.,.86,.66),vec3(.35,.62,.85),smoothstep(0.,.6,h)):vec3(.22,.2,.12);gl_FragColor=vec4(c,1.);}'})));
+s.environment=new T.PMREMGenerator(r).fromScene(env,0,.1,100).texture; s.environmentIntensity=.34;
+for(const m of man){const G=new T.BufferGeometry(); G.setAttribute('position',new T.BufferAttribute(new Float32Array(buf,m.off,m.n*3),3)); G.setAttribute('normal',new T.BufferAttribute(new Int8Array(buf,m.off+m.n*12,m.n*4),4,true));
+ const M=new T.MeshStandardMaterial({color:m.c,roughness:Math.max(m.rough-(m.coat?.12:0),.08),metalness:m.metal,side:2}); if(m.emit){M.emissive=new T.Color(m.c);M.emissiveIntensity=Math.min(m.emit,2)*.45} if(m.trans){M.transparent=true;M.opacity=1-m.trans*.8;M.depthWrite=false}
+ if(m.noise){M.onBeforeCompile=q=>{q.uniforms.c2={value:new T.Color(m.noise)};q.uniforms.ns={value:m.ns};q.vertexShader='varying vec3 wp;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwp=position;');
+  q.fragmentShader=`varying vec3 wp;uniform vec3 c2;uniform float ns;float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}\n`+q.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 qp=wp*ns*2.;float nn=(n3(qp)+.5*n3(qp*2.1)+.25*n3(qp*4.3)+.13*n3(qp*8.7))/1.88;diffuseColor.rgb=mix(diffuseColor.rgb,c2,smoothstep(.36,.64,nn));');};M.customProgramCacheKey=()=>'n'}
+ const o=new T.Mesh(G,M); o.castShadow=!m.trans; o.receiveShadow=true; o.frustumCulled=false; s.add(o)}
+const sun=(d,c,i,sz,rad)=>{const L=new T.DirectionalLight(c,i);L.position.set(...d).normalize().multiplyScalar(120);L.up.set(0,0,1);L.castShadow=true;L.shadow.mapSize.set(sz,sz);Object.assign(L.shadow.camera,{left:-46,right:46,top:46,bottom:-46,near:40,far:200});L.shadow.bias=-.0004;L.shadow.normalBias=.04;L.shadow.radius=rad;s.add(L)};
+sun([.485,-.62,.616],'#ffdcae',4.3,8192,1.6);
+sun([-.5,-.35,.75],'#bcd8f0',.55,2048,3);sun([.3,.6,.7],'#bcd8f0',.5,2048,3);sun([-.55,.45,.6],'#c8dcec',.4,2048,3);sun([.05,-.1,1],'#cfe2f2',.6,2048,3);
+s.add(new T.HemisphereLight('#cfe4f2','#8a8a55',.35));
+s.background=new T.CanvasTexture(g); s.background.colorSpace=T.SRGBColorSpace; s.backgroundIntensity=1;
+const cam=new T.PerspectiveCamera(40,W/H,.5,500); cam.up.set(0,0,1);
+const ss=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*t*(t*(6*t-15)+10)}, mix=(a,b,k)=>a+(b-a)*k;
+window.draw=t=>{const k=ss(1.7,4.1,t), D=12, a0=.72, w=t<1.7?t*.05:.085+Math.PI*2*(()=>{const u=(t-1.7)/(D-1.7);return u<.12?u*u/(.24*.94):(u-.06)/.94})()*.99;
+ const a=a0+w, R=Math.exp(mix(Math.log(11.5),Math.log(180),k)), e=mix(.16,.56,k)+.62*Math.sin(Math.PI*Math.min(1,k*1.0))*(1-k*.4), tx=mix(3.1,0,k),ty=mix(-15.4,1.5,k),tz=mix(1.35,4.5,k);
+ cam.position.set(tx+Math.sin(a)*Math.cos(e)*R,ty-Math.cos(a)*Math.cos(e)*R,tz+Math.sin(e)*R); cam.lookAt(tx,ty,tz); r.render(s,cam); r.shadowMap.autoUpdate=false; return r.domElement.toDataURL('image/jpeg',.95)};
+window.ready=1;
+</script>
