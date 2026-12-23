@@ -1,155 +1,132 @@
 {
- "note": "Coordinates are approximate. Design ideas are unverified starting points: check every local detail.",
- "length_km": 69,
- "stations": [
+ "note": "Coordinates are approximate. Design ideas and local details are unverified starting points: check them with residents.",
+ "name": "LRT Laluan Kinta",
+ "rail_km_ipoh_to_uitm": 32,
+ "stage_1": [
   {
-   "name": "Manjung",
-   "slug": "manjung",
-   "lon": 100.68,
-   "lat": 4.205,
-   "km_from_manjung": 0,
-   "transfer": "KTM Selat (Phase 4)",
-   "service": "coast",
-   "building_idea": "Red brick and round ovens, after Foochow bakeries",
-   "walls_idea": "Foochow settlers, bakers and Lumut navy families",
-   "cool_spots_idea": "Gong pian, Lumut jetty and the Pangkor ferry"
-  },
-  {
-   "name": "Ayer Tawar",
-   "slug": "ayer-tawar",
-   "lon": 100.756,
-   "lat": 4.298,
-   "km_from_manjung": 13,
-   "transfer": null,
-   "service": "coast",
-   "building_idea": "A bakery-street shelter with a warm brick front",
-   "walls_idea": "Local growers and bakers",
-   "cool_spots_idea": "Food streets; confirm the rest with residents"
-  },
-  {
-   "name": "Bota",
-   "slug": "bota",
-   "lon": 100.875,
-   "lat": 4.353,
-   "km_from_manjung": 28,
-   "transfer": null,
-   "service": "coast",
-   "building_idea": "A low riverside deck",
-   "walls_idea": "River families and terrapin carers",
-   "cool_spots_idea": "Perak river and the Bota Kanan terrapin centre"
-  },
-  {
-   "name": "UiTM Perak",
-   "slug": "uitm-perak",
-   "lon": 100.957,
-   "lat": 4.354,
-   "km_from_manjung": 37,
-   "transfer": null,
-   "service": "coast",
-   "building_idea": "A shaded open-air gallery wall for student work",
-   "walls_idea": "Art, design and built-environment students",
-   "cool_spots_idea": "Campus lake and student stalls"
-  },
-  {
-   "name": "Seri Iskandar",
-   "slug": "seri-iskandar",
-   "lon": 100.975,
-   "lat": 4.359,
-   "km_from_manjung": 39,
-   "transfer": null,
-   "service": "city and coast",
-   "building_idea": "A wide sun canopy over stepped seating for study",
-   "walls_idea": "Students and the locals who host them",
-   "cool_spots_idea": "Lakes, food stalls and evening cycling"
-  },
-  {
-   "name": "UTP",
-   "slug": "utp",
-   "lon": 100.98,
-   "lat": 4.384,
-   "km_from_manjung": 42,
-   "transfer": null,
-   "service": "city and coast",
-   "building_idea": "A slim solar canopy in the trees; do not copy the campus dome",
-   "walls_idea": "Student inventors",
-   "cool_spots_idea": "Campus lakes and the chancellor complex, seen from outside"
-  },
-  {
-   "name": "Tronoh",
-   "slug": "tronoh",
-   "lon": 100.993,
-   "lat": 4.421,
-   "km_from_manjung": 47,
-   "transfer": null,
-   "service": "city and coast",
-   "building_idea": "A timber tin-dredge frame turned into a roof",
-   "walls_idea": "Tin miners and their families",
-   "cool_spots_idea": "Old mining town and lakes"
-  },
-  {
-   "name": "Siputeh",
-   "slug": "siputeh",
-   "lon": 100.993,
-   "lat": 4.46,
-   "km_from_manjung": 51,
-   "transfer": null,
-   "service": "city and coast",
-   "building_idea": "A small halt in the style of the 1909 branch line",
-   "walls_idea": "Residents choose",
-   "cool_spots_idea": "Old railway traces"
-  },
-  {
-   "name": "Pusing",
-   "slug": "pusing",
-   "lon": 101.011,
-   "lat": 4.495,
-   "km_from_manjung": 55,
-   "transfer": null,
-   "service": "city and coast",
-   "building_idea": "A shophouse row with a tin-ore coloured roof",
-   "walls_idea": "Mining families and cooks",
-   "cool_spots_idea": "Old town food"
-  },
-  {
-   "name": "Lahat",
-   "slug": "lahat",
-   "lon": 101.04,
-   "lat": 4.542,
-   "km_from_manjung": 62,
-   "transfer": null,
-   "service": "city and coast",
-   "building_idea": "Corrugated-metal mine shed with bright lights inside",
-   "walls_idea": "Railway and mine workers",
-   "cool_spots_idea": "Mining heritage, Papan nearby"
+   "name": "Ipoh",
+   "slug": "ipoh",
+   "lon": 101.0735,
+   "lat": 4.597,
+   "km_from_ipoh": 0,
+   "building": "A low glass hall that stays below the white station of 1917 and lets it be the main view.",
+   "walls": "Hawkers, miners and artists, painted by people from the city.",
+   "cool_spots": "Old Town streets, white coffee and the limestone cave temples.",
+   "transfer": "Change here for ETS and KTM"
   },
   {
    "name": "Menglembu",
    "slug": "menglembu",
    "lon": 101.048,
    "lat": 4.566,
-   "km_from_manjung": 64,
-   "transfer": null,
-   "service": "city and coast",
-   "building_idea": "Groundnut-shell curves, after the town it is known for",
-   "walls_idea": "Groundnut factory workers",
-   "cool_spots_idea": "Kledang Hill walks"
+   "km_from_ipoh": 5,
+   "building": "Two groundnut-shell roofs, after the snack the town is known for.",
+   "walls": "Groundnut factory workers and their families.",
+   "cool_spots": "The Kledang Hill climb and the old town shophouses.",
+   "transfer": null
   },
   {
-   "name": "Ipoh",
-   "slug": "ipoh",
-   "lon": 101.0735,
-   "lat": 4.597,
-   "km_from_manjung": 69,
-   "transfer": "ETS and KTM",
-   "service": "city and coast",
-   "building_idea": "A glass hall that defers to the white 1917 station beside it",
-   "walls_idea": "Ipoh hawkers, miners, artists",
-   "cool_spots_idea": "Old Town, white coffee, limestone cave temples"
+   "name": "Lahat",
+   "slug": "lahat",
+   "lon": 101.04,
+   "lat": 4.542,
+   "km_from_ipoh": 7,
+   "building": "A corrugated mine shed with a sawtooth roof that lets the daylight in.",
+   "walls": "Railway workers and mine workers.",
+   "cool_spots": "Old mining lakes, with the heritage town of Papan close by.",
+   "transfer": null
+  },
+  {
+   "name": "Pusing",
+   "slug": "pusing",
+   "lon": 101.011,
+   "lat": 4.495,
+   "km_from_ipoh": 14,
+   "building": "The station is the ground floor of a shophouse row, under a tin-coloured roof.",
+   "walls": "Mining families and the cooks who fed them.",
+   "cool_spots": "Old town food, with tables spilling out by the platform.",
+   "transfer": null
+  },
+  {
+   "name": "Siputeh",
+   "slug": "siputeh",
+   "lon": 100.993,
+   "lat": 4.46,
+   "km_from_ipoh": 18,
+   "building": "A small timber halt, like something from the 1909 branch line.",
+   "walls": "Left blank on purpose. Residents choose what goes here.",
+   "cool_spots": "Traces of the old railway, if any can still be found.",
+   "transfer": null
+  },
+  {
+   "name": "Tronoh",
+   "slug": "tronoh",
+   "lon": 100.993,
+   "lat": 4.421,
+   "km_from_ipoh": 22,
+   "building": "A roof shaped like a palong, the long timber sluice miners used to wash tin from gravel.",
+   "walls": "Tin miners, dredge crews and their families.",
+   "cool_spots": "A floating tin dredge on the lake. The one in this model is imagined.",
+   "transfer": null
+  },
+  {
+   "name": "UTP",
+   "slug": "utp",
+   "lon": 100.98,
+   "lat": 4.384,
+   "km_from_ipoh": 27,
+   "building": "A thin solar roof on timber branches, tucked in the trees. It doesn't copy the campus.",
+   "walls": "Student inventors and what they built.",
+   "cool_spots": "Lakeside paths, bike parking and shaded study tables.",
+   "transfer": null
+  },
+  {
+   "name": "Seri Iskandar",
+   "slug": "seri-iskandar",
+   "lon": 100.975,
+   "lat": 4.359,
+   "km_from_ipoh": 30,
+   "building": "One wide sun canopy over timber steps, where students can sit and study.",
+   "walls": "Students, and the locals who host them.",
+   "cool_spots": "Food stalls, lakes and evening cycling.",
+   "transfer": "Change here for the express bus to Manjung"
+  },
+  {
+   "name": "UiTM Perak",
+   "slug": "uitm-perak",
+   "lon": 100.957,
+   "lat": 4.354,
+   "km_from_ipoh": 32,
+   "building": "An open-air gallery. Every wall is a frame for student work.",
+   "walls": "It changes each semester, chosen by art and design students.",
+   "cool_spots": "Student stalls, sculpture and the lake.",
+   "transfer": null
   }
  ],
- "optional_extension": {
-  "name": "Lumut jetty",
-  "lon": 100.633,
-  "lat": 4.236
- }
+ "stage_2_bus_stops": [
+  {
+   "name": "Bota",
+   "lon": 100.875,
+   "lat": 4.353,
+   "note": "An express bus stop by the Perak River. The Bota Kanan terrapin centre is nearby."
+  },
+  {
+   "name": "Ayer Tawar",
+   "lon": 100.756,
+   "lat": 4.298,
+   "note": "An express bus stop for the town."
+  },
+  {
+   "name": "Manjung",
+   "lon": 100.68,
+   "lat": 4.205,
+   "note": "Change here for KTM Selat, once it reaches Manjung."
+  },
+  {
+   "name": "Lumut jetty",
+   "lon": 100.633,
+   "lat": 4.236,
+   "note": "An optional last stop, for the ferry to Pangkor."
+  }
+ ]
 }

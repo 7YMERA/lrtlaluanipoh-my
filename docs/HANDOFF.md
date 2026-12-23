@@ -1,77 +1,82 @@
-# LRT Ipoh handoff
+# LRT Laluan Kinta handoff
 
-Written 23 December 2026. Nothing is built here yet. The sister site at https://github.com/7YMERA/ktmselat-my is built and is the pattern to follow. Its handoff has the full story of the wider network.
+Updated 23 December 2026. The first version of the site is built, with all nine stations in 3D. The sister site, https://github.com/7YMERA/ktmselat-my, has the story of the wider network.
 
 ## 1. How it came about
 
 1. KTM Selat's Phase 4 needed a way to serve Seri Iskandar, which is inland. First idea: a branch to Batu Gajah.
-2. Najmi said it should be **its own service with transfers, like Chan Sow Lin**, and that a ground-level light rail is enough, since riders are mainly students.
-3. He then extended it: **LRT Ipoh, Manjung to Ipoh, on the ground like LRT Ampang**, meeting KTM Selat at Manjung.
-4. He decided it should have its own website.
+2. Najmi said it should be **its own service with transfers, like Chan Sow Lin**, on the ground, mainly for students.
+3. He extended it to **Manjung to Ipoh, on the ground like LRT Ampang**, as "LRT Ipoh", with its own website.
+4. A check found that **Ipoh already has a draft LRT plan**, so "LRT Ipoh" sounds like the city's project, and a fast train over all 70 km is hard to justify at the quieter Manjung end.
+5. Najmi approved the revised version below and chose the name **LRT Laluan Kinta**.
 
-An older suggestion, reopening the Teluk Intan to Tapah Road branch (opened 1893, closed around 1989), was dropped when this line took over that job.
+The repo is still called `lrtlaluanipoh-my`. Rename it and the Vercel address if you want them to match.
 
 ## 2. The line
 
-About 70 km, 12 stations: **Manjung**, Ayer Tawar, Bota, UiTM Perak, Seri Iskandar, UTP, Tronoh, Siputeh, Pusing, Lahat, Menglembu, **Ipoh**.
+**Stage 1, light rail, about 32 km:** Ipoh, Menglembu, Lahat, Pusing, Siputeh, Tronoh, UTP, Seri Iskandar, UiTM Perak.
 
-- **Transfers:** KTM Selat at Manjung; ETS and KTM at Ipoh
-- **Optional:** 7 km or so further to Lumut jetty for the Pangkor ferry
-- **Not included:** Batu Gajah, which already has a KTM station
+**Stage 2, express bus, about 39 km:** Seri Iskandar, Bota, Ayer Tawar, Manjung, and optionally Lumut jetty. Keep land for rail, and build it when the buses are regularly full.
+
+- **Transfers:** ETS and KTM at Ipoh; KTM Selat at Manjung
+- **Shared with the city's draft plan:** Ipoh to Lahat. The city route then goes to Batu Gajah; this one goes to the campuses
 
 ## 3. How it would run
 
-LRT Ampang runs at about 60 km/h, 80 at most. Over 70 km that is too slow to beat a car. So keep the ground-level style, but use trains that reach **100 to 120 km/h**, for roughly an hour end to end.
+- Trains reach 100 to 120 km/h. LRT Ampang's 60 to 80 km/h is too slow for these gaps
+- Every 10 to 15 minutes at busy times; the bus every 30 to 60 minutes, timed to the train
+- Two or three cars, road crossings with barriers, bridges only at busy roads
+- Ipoh to Seri Iskandar (30 km) in about 36 minutes, assuming a 50 km/h average. A trackless tram at the 35 km/h listed for Kuching would take about 51
 
-| Service | Route | How often |
-|---|---|---|
-| City | Ipoh to Seri Iskandar, all stops | Every 10 to 15 minutes at busy times |
-| Coast | Ipoh to Manjung, skipping smaller stops | Every 30 to 60 minutes |
+These are estimates, not a worked timetable. There is no cost estimate or passenger forecast.
 
-- Two or three-car trains, road crossings with barriers, bridges only at busy roads
-- Two tracks near Ipoh; one track with passing points may be enough on the coast side
-- **Build Ipoh to Seri Iskandar first.** It is under half the line, has the city and both campuses, and works even if KTM Selat's Phase 4 never happens
-- **Main risk:** semester breaks. Serve locals too, run fewer trains in breaks, and include the line in a student pass
+## 4. The city's draft plan
 
-These are suggestions, not a worked timetable. No cost estimate has been made.
+- Ipoh City Local Plan 2035 (draft): Meru Raya, Ipoh, Menglembu, Station 18, Lahat, Batu Gajah, 30 km; and Bandar Sunway, Ipoh, Simpang Pulai, 28 km
+- In August 2022 the Menteri Besar said it was only being researched for future needs. Check for anything newer before promoting this
+- The dotted white line on the map is drawn by hand from the place names. It is not the official alignment
 
-## 4. The story to tell
+## 5. The old railway
 
-**This railway existed.** A tin-mining line ran from Ipoh through Menglembu, Lahat, Papan, Pusing and Siputeh to Tronoh. It opened in 1908 to 1909 and closed in 1943 under the Japanese occupation, when its track was taken for the Burma to Siam Railway. It never came back.
+A tin line ran from Ipoh to Tronoh. It opened in 1908 to 1909 and closed in 1943 under the Japanese occupation, when its track was taken for the Burma to Siam Railway. Much of the route has probably been built over, so call it a guide, not ready-made land.
 
-LRT Ampang also reused an old KTM branch, so there is a precedent. Much of the Tronoh route has probably been built over, so call it a guide, not ready-made land.
+## 6. How the site works
 
-## 5. The website to build
+- One 3D canvas moves between the landing page, the map card and the station view
+- Addresses: `#map`, `#trains` (How it runs), and `#tronoh` and so on
+- Map size in code is 1200 by 982. Station `x` and `y` in `data.js` are percentages of it. `map.jpg` covers EPSG:3857 11190948, 459115 to 11264419, 519227
+- A station with `bus: 1` has no 3D model
+- `three.js` 0.147 is in `vendor/`; fonts are in `fonts/`
 
-Same flow as KTM Selat: **landing page, real satellite map, then stations you can rotate like a hero in MLBB, with their surroundings.** Reuse its viewer code, but give it its own look.
+**Changing a station**
 
-- **Look:** tin, limestone and old Ipoh. Suggested palette: limestone white, tin grey, oxide red, white-coffee brown. Avoid KTM Selat's teal and yellow.
-- **Opening scene:** a light rail train passing limestone hills and a tin dredge
-- **Map:** zoom to Perak. Fetch sharper satellite tiles for lon 100.55 to 101.20, lat 4.10 to 4.70, and confirm the imagery terms
-- **Pages:** landing, map, station view, how it runs, the 1909 line then and now
-- **Models:** all 12 stations. Ideas are in `data/stations.json`. Good first four: Tronoh (tin dredge), Ipoh, Seri Iskandar, Menglembu
-- **Train:** a shorter light rail set, different from the KTM Selat train
-- **Link** both sites to each other at Manjung
+- By hand: open `blender/blend/<slug>.blend`, edit, and export a GLB to `models/<slug>.glb`
+- By script: edit `blender/stations.js`, then from `blender/` run `python3 export_drafts.py "Tronoh"` and `python3 build.py tronoh 20`. This overwrites the `.blend`
+- `thumbs/` are crops of `docs/renders/`; remake them if a station changes a lot
 
-**Steps**
+## 7. Check before going public
 
-1. Copy `index.html`, `vendor/` and the `data.js` structure from `ktmselat-my`.
-2. Replace the data using `data/stations.json` and `data/routes.geojson`.
-3. Model stations in Blender. `tools/` has the scripts; `tools/stations.js` holds the helpers (roofs, palms, people, murals) and KTM Selat's stations as examples.
-4. Export to `models/<slug>.glb`, then test on desktop and phone.
-5. Deploy on Vercel as a static site: preset Other, no build command.
+- **"LRT" is what Prasarana calls its lines.** Avoid its logos and colours, and keep the "Independent concept" line on the landing page
+- **Station ideas and local details are unverified.** Check them with people in each town
+- **The old Ipoh station and the Tronoh dredge are simplified from general knowledge**, not measured or traced
+- **Don't copy UTP's or UiTM's buildings or logos.** The models don't
+- **Satellite imagery:** confirm Esri's terms for a public site
+- **Real people in murals** need permission
 
-## 6. Check before going public
+## 8. Next steps
 
-- Keep a clear "Independent concept" line on the landing page. "LRT" is what Prasarana calls its lines, so avoid its logos and colours.
-- Station ideas and local details are unverified. Check them with people from each town.
-- Don't copy UTP's or UiTM's buildings or logos.
-- Real people in murals need permission.
+1. Test on real phones
+2. Deploy, then link both sites to each other. "How it runs" already links to https://ktmselat-my.vercel.app
+3. Get real student numbers from UTP and UiTM Perak
+4. Ask residents about the walls, starting with Siputeh, which is left blank for them
 
-## 7. Sources
+## 9. Sources
 
-- The Ipoh to Tronoh line: https://freemalaysiatoday.com/category/leisure/2024/06/20/long-forgotten-ipoh-tronoh-line-was-once-malayas-busiest
-- Opening and closing dates: https://searail.malayanrailways.com/Penang-Perak/PSR.htm
-- Stations on the old line: https://www.therakyatpost.com/?p=859286
+- Draft LRT routes: https://www.bernama.com/en/general/news.php?id=2023959
+- 2022 statement: https://www.malaymail.com/news/malaysia/2022/08/17/perak-mb-proposed-lrt-project-in-ipoh-only-undergoing-research-for-future-needs/23220
+- Ipoh Sentral: https://www.scoop.my/news/267530/ipoh-sentral-tod-set-to-drive-citys-growth-and-transformation/
+- Kuching trackless tram: https://wikipedia.com/wiki/Kuching_Line and https://bernama.com/en/region/news.php?id=2646970
+- Ipoh to Tronoh line: https://freemalaysiatoday.com/category/leisure/2024/06/20/long-forgotten-ipoh-tronoh-line-was-once-malayas-busiest
+- Its dates and stations: https://searail.malayanrailways.com/Penang-Perak/PSR.htm and https://www.therakyatpost.com/?p=859286
 - LRT Ampang speeds: https://en.wikipedia.org/wiki/Ampang_and_Sri_Petaling_lines
-- Teluk Intan branch: https://www.malaysia-traveller.com/Great-Malaysian-Railway-Journeys-Teluk-Intan.html
+- KTM Komuter in Perak: https://railtravelstation.com/ktm-berhad/ktm-komuter/ktm-komuter-perak-missing-link/

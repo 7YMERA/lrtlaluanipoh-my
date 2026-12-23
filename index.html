@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LRT Laluan Kinta</title>
+<meta name="description" content="A concept light rail from Ipoh to Seri Iskandar, with nine stations you can turn in 3D.">
+<style>
+@font-face{font-family:Zilla;src:url(fonts/zilla-slab-latin-700-normal.woff2);font-weight:700;font-display:swap}@font-face{font-family:Work;src:url(fonts/work-sans-latin-400-normal.woff2);font-weight:400;font-display:swap}@font-face{font-family:Work;src:url(fonts/work-sans-latin-600-normal.woff2);font-weight:600;font-display:swap}
+:root{color-scheme:light;--lime:#f6f1e6;--ink:#2a211c;--soft:#62564d;--ox:#a8321f;--tin:#c9ced0;--coffee:#4a3428}
+*,*::before,*::after{box-sizing:border-box}*{min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--lime);color:var(--ink);font:16px/1.5 Work,system-ui,sans-serif;overflow:hidden;position:relative}
+h1,h2,h3,b.k{font-family:Zilla,Rockwell,Georgia,serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}p{margin:0}
+button{font:600 16px/1.2 Work,sans-serif;min-height:44px;cursor:pointer;color:var(--ink);border:0;border-radius:3px;padding:10px 18px;background:#fffdf7}button:hover{background:#fff}
+.go{background:var(--ox);color:#fff;font-size:18px;padding:14px 24px}.go:hover{background:#8d2716}
+:focus-visible{outline:3px solid #1d5f8a;outline-offset:2px}
+.v{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .45s}.v.on{visibility:visible;opacity:1}
+canvas{display:block;touch-action:none}#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab}#gl:active{cursor:grabbing}
+.ld{position:absolute;left:0;right:0;top:50%;text-align:center;font-weight:600;pointer-events:none}
+.bar{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:8px;align-items:center;pointer-events:none}.bar>*{pointer-events:auto}.bar b.k{font-size:24px;margin-right:auto}
+
+#home{background:linear-gradient(#b9d3da,#efe9dc 58%,#d9ccb0)}
+#home .t{position:absolute;left:max(5vw,18px);right:max(5vw,18px);top:clamp(54px,9vh,104px);max-width:600px;display:grid;gap:16px;justify-items:start;pointer-events:none}#home .t *{pointer-events:auto}
+#home h1{font-size:clamp(52px,9vw,100px);line-height:.92}#home p{font-size:19px;max-width:34ch}
+.note{position:absolute;left:max(5vw,18px);top:14px;font-weight:600;font-size:14px}#home .c{position:absolute;left:max(5vw,18px);bottom:16px;font-size:14px}
+
+#map{overflow:hidden;touch-action:none;cursor:grab;background:#20302a}#w{position:absolute;left:0;top:0;width:1200px;height:982px;transform-origin:0 0}#w img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}#w svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;width:44px;height:44px;min-height:0;margin:-22px;padding:0;background:none!important;transform:scale(var(--i,1));border-radius:50%}.pin i{display:block;width:22px;height:22px;margin:auto;border-radius:50%;background:#fff;border:6px solid var(--ox);box-shadow:0 0 0 2px #fff;transition:transform .2s}.pin.b i{width:16px;height:16px;border:3px solid #2a211c;background:#f0b429;border-radius:3px}.pin:hover i,.pin.x i{transform:scale(1.35)}
+.pin span{position:absolute;left:37px;top:10px;white-space:nowrap;font-size:15px;color:#fff;text-shadow:0 0 5px #000,0 0 3px #000,0 0 2px #000}.pin.l span{left:auto;right:37px}.pin.u span{left:50%;top:38px;transform:translateX(-50%)}
+#map .bar b.k{color:#fff;text-shadow:0 0 8px #000}@media(min-width:701px){#map .bar b.k{margin-right:10px}#map .kx{left:auto;justify-content:flex-end;text-align:right;max-width:640px}#map .zm{top:auto;bottom:74px}}
+.zm{position:absolute;right:14px;top:74px;display:grid;gap:8px}.zm button{width:44px;padding:0;font-size:24px}
+#card{position:absolute;width:320px;background:var(--lime);border-radius:4px;overflow:hidden;display:none;left:20px;bottom:96px;cursor:default}#card.on{display:block}#card .pic{height:220px;position:relative;background:linear-gradient(#b9d3da,#e6dcc6)}#card .tx{padding:14px 16px 16px;display:grid;gap:8px;align-content:center}#card h2{font-size:28px}#card p{font-size:15px;color:var(--soft)}#card #gl{pointer-events:none}
+.kx{position:absolute;left:14px;right:14px;bottom:10px;color:#fff;font-size:13px;text-shadow:0 0 4px #000,0 0 3px #000;pointer-events:none;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center}.kx i{display:inline-block;width:26px;height:0;border-top:4px solid var(--q);margin-right:7px;vertical-align:middle}.kx i.h{border-top-style:dashed}.kx i.o{border-top-style:dotted}.kx small{font-size:13px;flex-basis:100%}
+@media(max-width:700px){#card{left:12px;right:12px;width:auto;bottom:104px}#card.on{display:grid;grid-template-columns:42% 1fr}#card.on:has(.pic[hidden]){grid-template-columns:1fr}#card .pic{height:auto;min-height:170px}.bar b.k{font-size:19px}.bar button{padding:10px 12px}}
+
+#show{--a:#b5d0d8;--b:#f1ebdd;--c:#cfc1a2;background:linear-gradient(var(--a),var(--b) 60%,var(--c));transition:opacity .45s}#show.eve{--a:#1f1b2b;--b:#6b4338;--c:#2c211d}#show.eve .ld{color:#fff}
+#info{position:absolute;left:max(3vw,16px);top:84px;width:min(340px,86vw);display:grid;gap:14px;background:#f6f1e6f2;border-top:6px solid var(--ox);border-radius:3px;padding:18px 20px 20px}#info h2{font-size:clamp(36px,4.4vw,54px)}#info .ch{font-weight:600;color:var(--ox)}#info dl{margin:0;display:grid;gap:12px}#info dt{font-weight:600;font-size:15px}#info dd{margin:0;font-size:15px;color:var(--soft)}
+#strip{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:12px max(3vw,14px) 14px;scrollbar-width:none}#strip button{flex:none;width:116px;padding:0;overflow:hidden;font-size:14px;border:3px solid #fffdf7}#strip img{display:block;width:100%;height:63px;object-fit:cover}#strip span{display:block;padding:5px 4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#strip [aria-pressed=true]{border-color:var(--ox);background:var(--ox);color:#fff}
+.ar{position:absolute;top:44%;width:52px;height:52px;border-radius:50%;padding:0;font-size:26px}#pv{left:14px}#nx{right:14px}@media(min-width:900px){#pv{left:calc(max(3vw,16px) + 356px)}}
+@media(max-width:899px){#info{top:auto;bottom:122px;left:12px;right:12px;width:auto;padding:12px 16px;gap:8px;max-height:36%;overflow-y:auto}#info h2{font-size:32px}.ar{top:30%}}
+
+#trains{overflow-y:auto;background:var(--lime)}#trains .in{max-width:1060px;margin:auto;padding:0 max(4vw,16px)}#trains .bar{position:sticky;top:0;left:0;right:0;z-index:1;padding:10px max(4vw,16px);background:var(--coffee);color:#fff}
+#trains h2{font-size:clamp(34px,5vw,50px);margin-bottom:12px}#trains h3{font-size:23px;margin:0 0 6px}#trains section{padding:clamp(34px,5.5vw,60px) 0}#trains p{max-width:64ch}#trains a{color:var(--ox)}#trains .dk a{color:#ffc9a8}
+.ln{display:grid;grid-template-columns:32fr 39fr;margin:30px 0 8px}.ln>div{padding-top:22px;border-top:10px solid var(--ox);position:relative;padding-right:18px}.ln>div+div{border-top:10px dashed #d89a1e}.ln>div::before,.ln>div:last-child::after{content:"";position:absolute;top:-21px;left:0;width:32px;height:32px;border-radius:50%;background:#fff;border:7px solid var(--ink)}.ln>div:last-child::after{left:auto;right:0}.ln p{margin-top:4px}
+.fx{display:grid;gap:24px 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:26px}
+.dk{background:var(--coffee);color:#fff}.tn{background:var(--tin)}
+.cmp{display:grid;gap:14px;margin:24px 0 12px}.cmp div{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;font-weight:600}.cmp i{display:block;font-style:normal;width:var(--w);background:var(--c);color:#fff;padding:8px 12px;border-radius:2px;white-space:nowrap}
+.yr{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px}.yr li{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:baseline}.yr b{font:700 30px/1 Zilla,Georgia,serif;color:#ffc9a8}
+@media(max-width:600px){.ln{grid-template-columns:1fr;gap:0}.ln>div,.ln>div+div{border-top:0;border-left:10px solid var(--ox);padding:0 0 26px 28px}.ln>div+div{border-left:10px dashed #d89a1e;padding-bottom:0}.ln>div::before,.ln>div:last-child::after{top:-2px;left:-21px}.ln>div:last-child::after{top:auto;bottom:-6px;right:auto;left:-21px}.cmp div,.yr li{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<section class="v on" id="home"><div class="host"></div><span class="ld" role="status"></span><span class="note">Independent concept, not an official project</span>
+<div class="t"><h1>LRT Laluan Kinta</h1><p>A light rail from Ipoh to Seri Iskandar, through the old tin towns of the Kinta Valley.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" data-go="map">Explore the map</button><button data-go="trains">How it runs</button></div></div>
+<p class="c">Drag the station to turn it.</p></section>
+
+<section class="v" id="map"><div id="w"><img src="map.jpg" alt="Satellite view of Ipoh, Seri Iskandar and Manjung in Perak" draggable="false"><svg viewBox="0 0 1200 982" id="ln" aria-hidden="true"></svg><div id="pins"></div></div>
+<div class="bar"><b class="k">LRT Laluan Kinta</b><button data-go="trains">How it runs</button><button data-go="home">Home</button></div><div class="zm"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div>
+<div id="card" aria-live="polite"><div class="pic"></div><div class="tx"><h2></h2><p></p><button class="go" id="open">View station</button></div></div>
+<div class="kx"><span><i style="--q:#e8543b"></i>Light rail</span><span><i class="h" style="--q:#f0b429"></i>Express bus</span><span><i class="o" style="--q:#fff"></i>City's draft LRT, approximate</span><span><i style="--q:#c3c9cb"></i>KTM</span><span><i style="--q:#7fd0d8"></i>KTM Selat</span><small>Imagery: Esri, Maxar, Earthstar Geographics</small></div></section>
+
+<section class="v" id="show"><div class="host"></div><span class="ld" role="status"></span><div id="info" aria-live="polite"></div><button class="ar" id="pv" aria-label="Previous station">‹</button><button class="ar" id="nx" aria-label="Next station">›</button>
+<div class="bar"><button data-go="map">Back to map</button><button id="tod" style="margin-left:auto">Evening</button></div><div id="strip"></div></section>
+
+<section class="v" id="trains"><div class="bar"><b class="k">How it runs</b><button data-go="map">Map</button><button data-go="home">Home</button></div>
+<div class="in"><section><h2>Rail first, then a bus that earns its rail</h2><p>The whole corridor from Ipoh to Manjung is about 70 km. The busy half has the city and two campuses, so it gets the trains. The quieter half starts with an express bus.</p>
+<div class="ln"><div><h3>Stage 1: light rail</h3><p>Ipoh to Seri Iskandar and UiTM Perak. About 32 km, nine stations, every 10 to 15 minutes at busy times.</p></div><div><h3>Stage 2: express bus</h3><p>Seri Iskandar to Manjung through Bota and Ayer Tawar. About 39 km, every 30 to 60 minutes, timed to meet the train.</p></div></div>
+<p style="margin-top:22px">Land for rail is kept aside from day one. When the buses are regularly full, the tracks go in. At Manjung you would change to <a href="https://ktmselat-my.vercel.app">KTM Selat</a>, the coast railway in the same family of ideas.</p></section></div>
+<div class="tn"><div class="in"><section><h2>It extends a plan Ipoh already has</h2><p>Ipoh's draft local plan for 2035 includes <a href="https://www.bernama.com/en/general/news.php?id=2023959">an LRT through the city</a>. One of its routes runs from Meru Raya through Ipoh and Menglembu to Lahat, then Batu Gajah. Laluan Kinta would share that track as far as Lahat, then carry on to the campuses.</p><p style="margin-top:12px">That city plan isn't approved. In 2022 the Menteri Besar said it was <a href="https://www.malaymail.com/news/malaysia/2022/08/17/perak-mb-proposed-lrt-project-in-ipoh-only-undergoing-research-for-future-needs/23220">still being researched for future needs</a>.</p></section></div></div>
+<div class="in"><section><h2>Why light rail</h2><p>LRT Ampang shows that a ground-level line works. This one has longer gaps between towns, so it uses quicker trains that reach 100 to 120 km/h.</p>
+<div class="cmp" role="img" aria-label="Ipoh to Seri Iskandar takes about 36 minutes by light rail and about 51 minutes by trackless tram"><div>Light rail<i style="--w:66%;--c:var(--ox)">About 36 min</i></div><div>Trackless tram<i style="--w:94%;--c:#6f7b80">About 51 min</i></div></div>
+<p style="font-size:14px">Ipoh to Seri Iskandar, 30 km. Our estimate, using an average of 50 km/h for light rail and the 35 km/h listed for <a href="https://wikipedia.com/wiki/Kuching_Line">Kuching's trackless tram</a>.</p>
+<div class="fx"><div><h3>Mostly on the ground</h3><p>Road crossings with barriers, and bridges only at busy roads.</p></div><div><h3>Two or three cars</h3><p>Short trains that come often are more useful to students than long ones that don't.</p></div><div><h3>One pass</h3><p>A student pass that covers the train and the bus.</p></div><div><h3>Easy changes</h3><p>ETS and KTM at Ipoh. The Manjung bus waits beside the platform at Seri Iskandar.</p></div></div></section></div>
+<div class="dk"><div class="in"><section><h2>There was a railway here before</h2><p>Trains once carried tin and people <a href="https://freemalaysiatoday.com/category/leisure/2024/06/20/long-forgotten-ipoh-tronoh-line-was-once-malayas-busiest">between Ipoh and Tronoh</a>. Laluan Kinta loosely follows the same towns.</p>
+<ul class="yr"><li><b>1908–09</b><span>The branch from Ipoh to Tronoh opens in stages.</span></li><li><b>1943</b><span>It closes under the Japanese occupation. The track is taken for the Burma to Siam Railway.</span></li><li><b>Today</b><span>Much of the old route has probably been built over, so it is a guide and not ready-made land.</span></li></ul></section></div></div>
+<div class="in"><section><h2>What could go wrong</h2><div class="fx"><div><h3>Semester breaks</h3><p>Students leave for weeks at a time. The line has to work for people in the towns too, with fewer trains in the breaks.</p></div><div><h3>Unknown demand</h3><p>We don't have confirmed student numbers or a passenger forecast. That is the first study to do.</p></div><div><h3>No cost yet</h3><p>Nobody has priced this idea, and land is the biggest question.</p></div><div><h3>Local details</h3><p>The station designs are starting points. People in each town should correct them and decide what goes on the walls.</p></div></div>
+<p style="margin-top:28px"><button class="go" data-go="tronoh">See the stations in 3D</button></p></section></div></section>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),q=(s,p=document)=>p.querySelector(s),K=window.KINTA,S=K.S,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,slug=n=>n.toLowerCase().replace(/ /g,'-'),MODELS=S.filter(s=>!s.bus).map(s=>s.n);
+let loader,want,ren,scene,cam,sun,hemi,cur,curName,eve=false,view='home',webgl=true;
+const canvas=document.createElement('canvas');canvas.id='gl';canvas.setAttribute('role','img');
+const O={yaw:.55,pitch:.33,dist:98,vy:0,vp:0,idle:0,home:.55};
+try{
+ THREE.ColorManagement.legacyMode=false;
+ ren=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,1,500);
+ const es=new THREE.Scene(),eg=new THREE.SphereGeometry(50,32,16),col=[];for(let i=0;i<eg.attributes.position.count;i++){const y=eg.attributes.position.getY(i)/50,c=new THREE.Color('#e9d9b8').lerp(new THREE.Color(y>0?'#7fb8d0':'#5d6b45'),Math.min(1,Math.abs(y)*1.6));col.push(c.r,c.g,c.b)}eg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));es.add(new THREE.Mesh(eg,new THREE.MeshBasicMaterial({vertexColors:true,side:1})));
+ const pm=new THREE.PMREMGenerator(ren);scene.environment=pm.fromScene(es).texture;
+ hemi=new THREE.HemisphereLight('#dfeef5','#7a6a45',.35);sun=new THREE.DirectionalLight('#ffe6bd',2.6);sun.position.set(-42,52,38);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-46,right:46,top:46,bottom:-46,near:1,far:150});sun.shadow.bias=-.0006;sun.shadow.normalBias=.06;scene.add(hemi,sun);
+ loader=new THREE.GLTFLoader();ren.shadowMap.autoUpdate=false;
+}catch(e){webgl=false;console.warn(e)}
+const has=n=>webgl&&MODELS.includes(n);
+const light=()=>{if(!webgl)return;const dark=eve;sun.color.set(dark?'#8fb0e6':'#ffe6bd');sun.intensity=dark?1.1:3.4;hemi.intensity=dark?.25:.5;glows.forEach(m=>m.emissiveIntensity=dark?4:.3);ren.shadowMap.needsUpdate=true;ren.toneMappingExposure=dark?.85:.86;scene.traverse(o=>{if(o.material&&o.material.envMapIntensity!==undefined)o.material.envMapIntensity=dark?.22:.75;});$('show').classList.toggle('eve',dark);$('tod').textContent=dark?'Daytime':'Evening'};
+const store=new Map(),glows=new Set(),uT={value:0};
+// prepare a Blender export: shadows, lamps, swaying plants
+const prep=(g,n)=>{g.traverse(o=>{if(!o.isMesh)return;const m=o.material,p=m.name.startsWith('plants');o.castShadow=!p&&!m.transparent;o.receiveShadow=true;if(m.map)m.map.anisotropy=4;if(m.name.startsWith('glow'))glows.add(m);if(p&&!m.userData.sway){m.userData.sway=1;m.side=2;m.onBeforeCompile=s=>{s.uniforms.uT=uT;s.vertexShader='uniform float uT;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.x+=sin(uT*1.7+position.x*.35+position.z*.22)*.16*max(0.,position.y-.1);')}}});
+return g};
+const say=t=>document.querySelectorAll('.ld').forEach(e=>e.textContent=t);
+const load=async n=>{want=n;canvas.setAttribute('aria-label','3D model of '+n+' station. Drag to turn it.');if(n!==curName){let g=store.get(n);if(!g){if(cur)cur.visible=false;say('Loading '+n);try{g=prep((await new Promise((ok,no)=>loader.load('models/'+slug(n)+'.glb',ok,e=>say(`Loading ${n}, ${(e.loaded/1048576).toFixed(1)} MB`),no))).scene,n);store.set(n,g)}catch(e){console.warn(e);if(want===n)say('This model could not load. Check your connection and try again.');return}}if(want!==n)return;if(cur)scene.remove(cur);cur=g;curName=n;cur.visible=true;scene.add(cur)}say('');eve=false;light()};
+const host=h=>{h.appendChild(canvas);size()};
+const size=()=>{if(!webgl||!canvas.parentNode)return;const r=canvas.parentNode.getBoundingClientRect(),w=r.width||innerWidth,h=r.height||innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;const wide=w/h>1.15,big=view!=='map';cam.clearViewOffset();if(big&&wide)cam.setViewOffset(w,h,-w*(view==='home'?.13:.11),view==='home'?-h*.06:h*.02,w,h);else if(big)cam.setViewOffset(w,h,0,view==='home'?-h*.17:h*.19,w,h);O.fit=(w/h<1?1.12/Math.max(.5,w/h)*.86:1);cam.updateProjectionMatrix()};
+document.querySelectorAll('.host').forEach(h=>h.style.cssText='position:absolute;inset:0');
+// turn and zoom
+{const P=new Map();let pd=0;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);O.vy=O.vp=0;pd=0});
+canvas.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;O.idle=0;if(P.size===1){O.vy=-dx*.007;O.vp=dy*.005;O.yaw+=O.vy;O.pitch+=O.vp}else{const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)O.dist*=pd/d;pd=d}});
+const up=e=>{P.delete(e.pointerId);pd=0};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);O.held=()=>P.size;
+canvas.addEventListener('wheel',e=>{e.preventDefault();O.dist*=1+Math.sign(e.deltaY)*.07},{passive:false})}
+let last=0;const frame=t=>{requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;if(!cur||document.hidden||!canvas.isConnected||view==='trains'||(view==='map'&&!$('card').classList.contains('on')))return;uT.value=calm?0:t/1000;O.idle+=dt;if(!O.held()){O.yaw+=O.vy;O.pitch+=O.vp;O.vy*=.92;O.vp*=.9;if(!calm&&O.idle>1.2)O.yaw+=dt*(view==='map'?.5:.16)}O.pitch=Math.min(1.25,Math.max(.06,O.pitch));O.dist=Math.min(150,Math.max(30,O.dist));const d=O.dist*O.fit,y=3+(O.dist<60?1:0);cam.position.set(Math.sin(O.yaw)*Math.cos(O.pitch)*d,y+Math.sin(O.pitch)*d,Math.cos(O.yaw)*Math.cos(O.pitch)*d);cam.lookAt(0,y,0);ren.render(scene,cam)};
+// map
+const W=$('w'),mp=$('map');let m={x:0,y:0,z:1},sel=null;
+const path=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+$('ln').innerHTML=path(K.ktm,'#000',4.5,'opacity=".5"')+path(K.ktm,'#c3c9cb',2.2)+path(K.sel,'#000',4.5,'opacity=".5"')+path(K.sel,'#7fd0d8',2.2)+K.city.map(d=>path(d,'#000',4.5,'opacity=".5"')+path(d,'#fff',2.4,'stroke-dasharray="1 5"')).join('')+path(K.bus,'#000',6,'opacity=".6"')+path(K.bus,'#f0b429',3.2,'stroke-dasharray="9 7"')+path(K.rail,'#fff',9)+path(K.rail,'#d8432b',5.5);
+$('pins').innerHTML=S.map((s,i)=>`<button class="pin ${has(s.n)?'d':''} ${s.bus?'b':''} ${s.n==='UiTM Perak'?'u':''} ${['Bota','Lahat','UTP','Lumut jetty','Menglembu','Ipoh'].includes(s.n)?'l':''}" data-i="${i}" style="left:${s.x}%;top:${s.y}%" aria-label="${s.n}"><i></i><span>${s.n}</span></button>`).join('');
+const min=()=>Math.min(mp.clientWidth/1200,mp.clientHeight/982);
+const put=()=>{const w=mp.clientWidth,h=mp.clientHeight;m.z=Math.min(6,Math.max(Math.max(w/1200,h/982)*.999,m.z));m.x=Math.min(0,Math.max(w-1200*m.z,m.x));m.y=Math.min(0,Math.max(h-982*m.z,m.y));W.style.transform=`translate(${m.x}px,${m.y}px) scale(${m.z})`;W.style.setProperty('--i',1/m.z);mp.classList.toggle('near',m.z>1.7)};
+const zoom=(f,cx=mp.clientWidth/2,cy=mp.clientHeight/2)=>{const z=m.z;m.z=Math.min(6,Math.max(min(),z*f));put();const k=m.z/z;m.x=cx-(cx-m.x)*k;m.y=cy-(cy-m.y)*k;put()};
+const focus=(s,z=m.z)=>{m.z=z;m.x=mp.clientWidth*.5-s.x*12*z;m.y=mp.clientHeight*.4-s.y*9.82*z;put()};
+const pick=i=>{if(sel===i)return;sel=i;const s=S[i],d=has(s.n),c=$('card'),pic=q('.pic',c);document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('x',+p.dataset.i===i));q('h2',c).textContent=s.n;q('p',c).textContent=d?s.b:s.b;$('open').hidden=!d;pic.hidden=!d;pic.innerHTML='';c.classList.add('on');if(d){pic.insertAdjacentHTML('beforeend','<span class="ld" style="color:#2a211c"></span>');O.dist=86;O.pitch=.4;load(s.n);host(pic)}};
+{const P=new Map();let pd=0,mv=0;mp.addEventListener('pointerdown',e=>{if(e.target.closest('button,#card'))return;P.set(e.pointerId,[e.clientX,e.clientY]);mp.setPointerCapture(e.pointerId);pd=0;mv=0});mp.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);if(P.size===1){m.x+=dx;m.y+=dy;put()}else{const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d}});const up=e=>{if(P.delete(e.pointerId)&&mv<5&&e.type==='pointerup'){$('card').classList.remove('on');sel=null;document.querySelectorAll('.pin.x').forEach(p=>p.classList.remove('x'))}pd=0};mp.addEventListener('pointerup',up);mp.addEventListener('pointercancel',up);mp.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false})}
+$('zi').onclick=()=>zoom(1.5);$('zo').onclick=()=>zoom(1/1.5);
+$('pins').addEventListener('pointerover',e=>{const p=e.target.closest('.pin');if(p&&e.pointerType==='mouse')pick(+p.dataset.i)});
+$('pins').addEventListener('focusin',e=>{const p=e.target.closest('.pin');if(p&&p.matches(':focus-visible'))pick(+p.dataset.i)});
+$('pins').addEventListener('click',e=>{const p=e.target.closest('.pin');if(!p)return;const i=+p.dataset.i;if(sel===i&&e.detail!==0&&matchMedia('(hover:hover)').matches&&has(S[i].n))go(slug(S[i].n));else pick(i)});
+$('open').onclick=()=>go(slug(S[sel].n));
+// showcase
+const L=S.filter(s=>has(s.n));
+$('strip').innerHTML=L.map(s=>`<button data-go="${slug(s.n)}"><img src="thumbs/${slug(s.n)}.jpg" alt="" loading="lazy"><span>${s.n}</span></button>`).join('');
+const step=d=>{const i=L.findIndex(s=>s.n===want);go(slug(L[(i+d+L.length)%L.length].n))};$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);$('tod').onclick=()=>{eve=!eve;light()};
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+addEventListener('keydown',e=>{if(view!=='show')return;if(e.key==='ArrowLeft')O.yaw-=.15;else if(e.key==='ArrowRight')O.yaw+=.15;else if(e.key==='ArrowUp')O.pitch+=.08;else if(e.key==='ArrowDown')O.pitch-=.08;else if(e.key==='Escape')go('map');else return;O.idle=0});
+const route=()=>{const h=location.hash.slice(1),s=L.find(s=>slug(s.n)===h);view=s?'show':h==='map'||h==='trains'?h:'home';for(const v of['home','map','show','trains'])$(v).classList.toggle('on',v===view);
+if(view==='show'){O.yaw=.5;O.pitch=.3;O.dist=112;load(s.n);host(q('#show .host'));$('info').innerHTML=`<h2>${s.n}</h2>${s.line?`<p class="ch">${s.line}</p>`:''}<dl><div><dt>The building</dt><dd>${s.b}</dd></div><div><dt>On the walls</dt><dd>${s.w}</dd></div><div><dt>Cool spots nearby</dt><dd>${s.s}</dd></div></dl>`;document.querySelectorAll('#strip button').forEach(b=>{const on=b.dataset.go===h;b.setAttribute('aria-pressed',on);if(on)$('strip').scrollLeft=b.offsetLeft-$('strip').clientWidth/2+56})}
+else if(view==='home'&&webgl){O.yaw=.6;O.pitch=.26;O.dist=100;load('Tronoh');host(q('#home .host'))}
+else if(view==='map'){const i=S.findIndex(s=>s.n===want),a=innerWidth<700;if(m.z===1&&m.x===0)focus(a?{x:72.4,y:36}:{x:62,y:37},Math.max(innerWidth/1200,innerHeight/982)*(a?1.05:1.02));put();sel=null;$('card').classList.remove('on');if(i>=0&&seen)pick(i)}
+seen=view==='show'};let seen=false;
+addEventListener('hashchange',route);addEventListener('resize',()=>{size();put()});route();requestAnimationFrame(frame);
+}</script></body></html>

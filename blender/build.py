@@ -1,4 +1,4 @@
-"""Build one KTM Selat station in Blender: import the draft, bevel, tidy, light, render, save .blend and export GLB.
+"""Build one Laluan Kinta station in Blender: import the draft, bevel, tidy, light, render, save .blend and export GLB.
 Run from blender/:  pip install bpy && python3 build.py <station-slug> [samples]
 Reads draft/, writes blend/, ../models/ and ../docs/renders/"""
 import bpy, sys, math, os, time
@@ -29,7 +29,7 @@ for o in meshes:
         b = o.modifiers.new('Soft edges', 'BEVEL'); b.width = min(.06, min(d) * .18); b.segments = 2; b.limit_method = 'ANGLE'; b.harden_normals = False
         for f in o.data.polygons: f.use_smooth = True
         o.modifiers.new('Weighted normals', 'WEIGHTED_NORMAL'); bev += 1
-night = n == 'kuala-selangor'
+night = False
 for m in bpy.data.materials:
     if m.name.startswith('glow'):
         for nd in m.node_tree.nodes:

@@ -1,12 +1,18 @@
-# LRT Ipoh
+# LRT Laluan Kinta
 
-A concept light rail from Manjung to Ipoh through Seri Iskandar. An independent idea by Najmi, not an official project.
+A concept light rail from Ipoh to Seri Iskandar, with an express bus on to Manjung. An independent idea by Najmi, not an official project.
 
-The website isn't built yet. Start with [docs/HANDOFF.md](docs/HANDOFF.md).
+The site has a landing page, a satellite map, nine 3D stations you can turn, and a page on how the line runs.
 
-- `data/stations.json`: 12 stations, positions, distances and design ideas
-- `data/routes.geojson`: this line, KTM Selat Phase 4 and the existing KTM
-- `docs/maps/`: satellite maps
-- `tools/`: the scripts that made KTM Selat's 3D stations, to reuse here
+**Run it:** `python3 -m http.server`, then open http://localhost:8000. The 3D models don't load if you open the file directly.
 
-Sister project, already built: https://github.com/7YMERA/ktmselat-my
+**Deploy:** import the repo in Vercel with the preset "Other" and no build command.
+
+- `index.html`: the whole site
+- `data.js`: stations and map lines used by the site
+- `models/`, `thumbs/`, `map.jpg`: what it loads
+- `blender/`: the editable `.blend` files and the scripts that made them
+- `data/`: clean reference copies
+- `docs/HANDOFF.md`: the full story, decisions and next steps
+
+Sister project: https://github.com/7YMERA/ktmselat-my
