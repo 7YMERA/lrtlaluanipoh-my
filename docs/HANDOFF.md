@@ -2,6 +2,30 @@
 
 Updated 23 December 2026. The first version of the site is built, with all nine stations in 3D. The sister site, https://github.com/7YMERA/ktmselat-my, has the story of the wider network.
 
+## Start here: builder tasks
+
+The first version is finished and ready to deploy. Work in this order.
+
+| # | Task | Done when |
+|---|---|---|
+| 1 | Deploy to Vercel as `lrtlaluanipoh-my` (preset Other, no build command). Najmi may do this himself, so check first | The site opens at https://lrtlaluanipoh-my.vercel.app and models load |
+| 2 | Check the links between this site and KTM Selat, once both are live | Both open |
+| 3 | Test on a real iPhone and a mid-range Android | Turning, pinching and tapping work, and a station opens without a crash |
+| 4 | Shrink the models with Meshopt or Draco. They are 2 to 3 MB each | Every model is under 1.5 MB and looks the same |
+| 5 | Look for news on Ipoh's draft LRT plan newer than August 2022 | Section 4 and "How it runs" are up to date, with a source |
+| 6 | Find official student numbers for UTP and UiTM Perak | "Unknown demand" on the site is replaced with sourced numbers |
+| 7 | Add a sharing image and an icon | Links show a picture in WhatsApp and Instagram |
+
+**Ask Najmi before doing these**
+
+- 3D models for the bus stops (Bota, Ayer Tawar, Manjung, Lumut jetty). They are map pins only for now.
+- A cost estimate. None has been made, so don't publish a number without a source.
+- Changing the name, route or station list. Those are his decisions.
+
+**Don't change without a reason:** the name LRT Laluan Ipoh, the "Independent concept" line, the imagery credit, rail first and bus second, and Siputeh's blank wall.
+
+**For every change:** follow `CLAUDE.md`, test at 390 px and on desktop with the console open, and update this file.
+
 ## 1. How it came about
 
 1. KTM Selat's Phase 4 needed a way to serve Seri Iskandar, which is inland. First idea: a branch to Batu Gajah.
@@ -63,12 +87,10 @@ A tin line ran from Ipoh to Tronoh. It opened in 1908 to 1909 and closed in 1943
 - **Satellite imagery:** confirm Esri's terms for a public site
 - **Real people in murals** need permission
 
-## 8. Next steps
+## 8. Notes for the tasks
 
-1. Test on real phones
-2. Deploy, then link both sites to each other. "How it runs" already links to https://ktmselat-my.vercel.app
-3. Get real student numbers from UTP and UiTM Perak
-4. Ask residents about the walls, starting with Siputeh, which is left blank for them
+- Residents should choose the walls, starting with Siputeh, which is left blank for them.
+- `docs/maps/` holds early drawings with rail all the way to Manjung and the old name. The site's own map is the current one.
 
 ## 9. Sources
 
