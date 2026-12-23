@@ -1,20 +1,56 @@
 # LRT Laluan Ipoh handoff
 
-Updated 23 December 2026. The first version of the site is built, with all nine stations in 3D. The sister site, https://github.com/7YMERA/ktmselat-my, has the story of the wider network.
+Updated 23 December 2026. The first version of the site is live, with all nine stations in 3D. The sister site, https://github.com/7YMERA/ktmselat-my, has the story of the wider network.
+
+## For the agent taking over
+
+This project now has its own agent. KTM Selat is worked on separately, in https://github.com/7YMERA/ktmselat-my. Work only in this repo; read the other one for reference.
+
+**Where things stand (checked 23 December 2026)**
+
+- The site is live at https://lrtlaluanipoh-my.vercel.app and its models load. Vercel publishes `main`, so anything merged there goes public
+- All nine rail stations have a 3D model, a `.blend`, a render and a thumbnail. They are 2.1 to 2.7 MB each and not compressed
+- Every station has one track, one platform and simple trees. No ticket counter, gates or toilets yet
+- KTM Selat links here from its "How it runs" page, and shows a copy of this repo's Seri Iskandar model
 
 ## Start here: builder tasks
 
-The first version is finished and ready to deploy. Work in this order.
+Work in this order. Tasks 1 to 3 are small and copy fixes that already work in KTM Selat.
 
-| # | Task | Done when |
+| # | Task | How | Done when |
+|---|---|---|---|
+| 1 | Fix pinching the map when a finger lands on a station pin | In `index.html`, the map's `pointerdown` returns early on any button, so that finger is ignored. KTM Selat's version lets pins join the pinch and cancels the click after a drag | Pinching works with a finger on a pin, and a tap still opens the card |
+| 2 | Shrink the models | Copy `blender/shrink.mjs` and `vendor/meshopt_decoder.js` from KTM Selat, load the decoder in `index.html` and pass it to `GLTFLoader`. Setup is at the top of `shrink.mjs`. Keep material names: `glow` and `plants` matter | Every model is under 1.5 MB, or 5 MB after task 5, and looks the same |
+| 3 | Free old models from memory | See `trim()` in KTM Selat's `index.html`. It keeps four stations | Opening all nine in a row doesn't slow a phone |
+| 4 | Add a sharing image and an icon | 1200 by 630 `share.jpg`, plus `og:` tags with the full address. Use this project's own colours | A link shows a picture in WhatsApp |
+| 5 | Rebuild the stations as full, working stations | See "Full stations" below. Do one, show Najmi, then the rest | All nine follow the checklist |
+| 6 | Test on a real iPhone and a mid-range Android | Needs Najmi's phones | Turning, pinching and tapping work, and nothing crashes |
+| 7 | Look for news on Ipoh's draft LRT plan newer than August 2022 | Section 4 | Section 4 and "How it runs" are up to date, with a source |
+| 8 | Find official student numbers for UTP and UiTM Perak | Universities' own pages or annual reports | "Unknown demand" on the site is replaced with sourced numbers |
+
+### Full stations
+
+On 23 December 2026 Najmi asked for KTM Selat's stations to be "full fledged": double track, ticket counter, amenities, and a design as good as a real station. He asked for it there, not here, so **confirm he wants the same for the light rail before starting task 5.**
+
+What KTM Selat's stations now have, and what probably fits here:
+
+| Part | KTM Selat | Suggested for this line |
 |---|---|---|
-| 1 | Deploy to Vercel as `lrtlaluanipoh-my` (preset Other, no build command). Najmi may do this himself, so check first | The site opens at https://lrtlaluanipoh-my.vercel.app and models load |
-| 2 | Check the links between this site and KTM Selat, once both are live | Both open |
-| 3 | Test on a real iPhone and a mid-range Android | Turning, pinching and tapping work, and a station opens without a crash |
-| 4 | Shrink the models with Meshopt or Draco. They are 2 to 3 MB each | Every model is under 1.5 MB and looks the same |
-| 5 | Look for news on Ipoh's draft LRT plan newer than August 2022 | Section 4 and "How it runs" are up to date, with a source |
-| 6 | Find official student numbers for UTP and UiTM Perak | "Unknown demand" on the site is replaced with sourced numbers |
-| 7 | Add a sharing image and an icon | Links show a picture in WhatsApp and Instagram |
+| Tracks | Two, electrified | Two, with light overhead wire |
+| Platforms | Two, high | Two, low and level with the tram-style floor |
+| Crossing the track | Covered footbridge with lifts | A level crossing with barriers, since the line runs on the ground |
+| Tickets | Counter with staff, machines, gates | Machines and a small counter. Gates only at Ipoh |
+| Amenities | Toilets, accessible toilet, baby care, surau, kiosk | Toilets and surau at main stops, a shelter and kiosk at small ones |
+| Access | Tactile strips, wide gate, ramps, lifts | Tactile strips and ramps |
+| Street | Road, bus, motorbikes, bicycles | The same, plus the express bus at Seri Iskandar |
+
+The code is in KTM Selat's `blender/stations.js`, under "the working station". `STYLE` gives each station's colours and size, and `railway`, `tickets` and `amenities` build the parts. Both projects started from the same helpers, so the parts can be copied across. **Change the colours:** this project uses limestone, tin grey, oxide red and coffee brown.
+
+**Quality to match:** the `reference` branch in KTM Selat (`reference/README.md`): soft edges, real plant shapes, textured ground, people and things that belong to the place, warm low sun. Aim for 5 MB or less per model.
+
+**Model rules the site relies on:** disk radius 40 m, station centred, track in front. Materials named `glow` light up in the evening, and `plants` sway.
+
+**Seri Iskandar is shared.** If its model changes, tell Najmi, so KTM Selat's copy can be updated too.
 
 **Ask Najmi before doing these**
 
