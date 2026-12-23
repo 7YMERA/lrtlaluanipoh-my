@@ -17,13 +17,13 @@ for o in meshes:                       # flatten the hierarchy, keep placement
     w = o.matrix_world.copy(); o.parent = None; o.matrix_world = w
 for o in [o for o in sc.objects if o.type == 'EMPTY']: bpy.data.objects.remove(o)
 bev = 0
-m_ = re.search(r"['\n ]" + re.escape(n.replace('-', ' ')) + r"'?: \{[^}]*\br: ([\d.]+)", open('stations.js').read(), re.I); HALL = float(m_[1]) if m_ else 18   # where the ticket hall starts
+DECK, UNDER = [bool(re.search(r"\n    '?" + re.escape(n.replace('-', ' ')) + r"'?: \{[^\n]*\b" + k + ': 1', open('stations.js').read(), re.I)) for k in ('deck', 'under')]
 LOCAL = {'ipoh': ((-24, -1.5, 11), (3, 15, 4.4)), 'menglembu': ((7, -43.5, 4.4), (-4, -30, 1.4)), 'lahat': ((-15, 17.5, 3.2), (3, 10.4, 1.6)), 'pusing': ((9.6, -4.4, 2.2), (-7, -1.2, 1.5)), 'siputeh': ((9, -43, 3.2), (-1, -30, 1.8)), 'tronoh': ((27, 7.4, 4.6), (5, 23, 5)), 'utp': ((3.4, -43, 3), (-.4, -33, 1.3)), 'seri-iskandar': ((23, 25, 5.6), (-2, 10, 2.4)), 'uitm-perak': ((4.6, -44, 3), (-.6, -32, 1.5))}   # slug: ((camera x, y, z), (target x, y, z)) in Blender axes, for stations with an extra picture of local life
 ROUND = {k * 4 for k in range(8, 33)}   # triangle count of a capped cylinder with 8 to 32 sides
 for o in meshes:
     p = sum((o.matrix_world @ Vector(c) for c in o.bound_box), Vector()) / 8; x, y, z = p.x, -p.y, p.z   # y = web z axis
     d = o.dimensions
-    k = 'Plants' if o.name.startswith('plants') or max(d) < 9 and z > 1 and (y < -9 or y > 31.5) else 'Train' if 12.8 < y < 17.2 and z > .6 and abs(x) < 26 else 'Landscape' if y < -9 or y > 26.6 or max(d) > 71 else 'Station'
+    k = 'Plants' if o.name.startswith('plants') or max(d) < 9 and z > 1 and (y < -9 or y > 31.5) else 'Train' if (12.8 < y < 17.2 and .6 < z < 5.4 or n == 'ipoh' and 34.8 < y < 37.8 and -4.5 < z < .3) and max(d) < 32 and abs(x) < 31 else 'Station' if z < 0 and UNDER and (abs(x) < 13 or n == 'ipoh' and y > 31.3) and max(d) < 60 else 'Landscape' if y < -9 or y > 26.6 or max(d) > 71 else 'Station'
     for c in list(o.users_collection): c.objects.unlink(o)
     C[k].objects.link(o)
     if o.data.users == 1 and len(o.data.polygons) in ROUND and min(d) > .3 and max(d) < 45 and not o.data.materials[0].name.startswith('glow'):   # posts, towers and drums get a soft rim
@@ -55,6 +55,9 @@ if not night:                          # soft blue sky, warm near the horizon
     e_[0].position = .47; e_[0].color = (.46, .71, .86, 1); e_[1].position = .95; e_[1].color = (.3, .55, .78, 1)
     for q_, c_ in ((.51, (.98, .84, .66, 1)), (.6, (.5, .73, .86, 1))): e_.new(q_).color = c_
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -1; nt.links.new(tc.outputs['Generated'], sp.inputs[0]); nt.links.new(sp.outputs['Z'], mr.inputs['Value']); nt.links.new(mr.outputs[0], rp.inputs[0]); nt.links.new(rp.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = .6
+if UNDER:                              # ceiling light in the underground hall
+    for x_ in (-6, 6):
+        al = bpy.data.lights.new('Hall light', 'AREA'); al.energy = 900; al.color = (1, .9, .74); al.shape = 'RECTANGLE'; al.size = 11; al.size_y = 20; ao = bpy.data.objects.new('Hall light', al); ao.location = (x_, -20, -1.5); C['Rig'].objects.link(ao)
 cd = bpy.data.cameras.new('Camera'); cd.lens = 58; co = bpy.data.objects.new('Camera', cd); a, e, r = .5, .32, 128
 co.location = (math.sin(a) * math.cos(e) * r, -math.cos(a) * math.cos(e) * r, 3 + math.sin(e) * r); co.rotation_euler = (Vector((0, 0, 2)) - co.location).to_track_quat('-Z', 'Y').to_euler(); C['Rig'].objects.link(co); sc.camera = co
 for l in ((bpy.data.objects.new('Turntable', None)),): C['Rig'].objects.link(l); co.parent = l
@@ -66,7 +69,13 @@ sc.render.engine = 'CYCLES'; sc.render.threads_mode = 'FIXED'; sc.render.threads
 # eye-level camera, from platform 2 towards the ticket hall and the main building
 def eye(name, at, to):
     ed = bpy.data.cameras.new(name); ed.lens = 28; eo = bpy.data.objects.new(name, ed); eo.location = at; eo.rotation_euler = (Vector(to) - eo.location).to_track_quat('-Z', 'Y').to_euler(); C['Rig'].objects.link(eo); return eo
-VIEWS = [('-close', eye('Eye level', *(((HALL + 7.4, -22.4, 3.3), (HALL - 1.2, -3, 3.3)) if HALL > 14 else ((HALL + 10, -12.5, 2.6), (HALL - 7.5, -2, 2.3)))))] + ([('-local', eye('Local life', *LOCAL[n]))] if n in LOCAL else [])
+GATES = ((6, -29, 10.4), (-1, -12, 7.9)) if DECK else ((6, -46, 3), (-1, -26, -3)) if UNDER else ((3, -12.4, 3), (0, 0, 2))
+ARRIVE = ((-17, 13.5, 8.5), (1, -4, 4.4)) if DECK else ((-12.5, -30, 5.4), (-22, -15, 1))   # town side of the decks, or the level crossing
+if n == 'ipoh': GATES = ((14, -62, 7), (-9, -36, -4))   # across the LRT court to the gates
+VIEWS = [('-close', eye('Gates', *GATES)), ('-arrive', eye('Arrival', *ARRIVE))] + ([('-local', eye('Local life', *LOCAL[n]))] if n in LOCAL else [])
+if n == 'ipoh':
+    VIEWS.append(('-interchange', eye('Interchange', (7.6, -40, -2.6), (-10, -33.5, -3.4))))
+    co.location = (62, -128, 58); co.rotation_euler = (Vector((-3, -9, -1)) - co.location).to_track_quat('-Z', 'Y').to_euler()
 bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(f'blend/{n}.blend'), compress=True)
 t1 = time.time(); sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 88; sc.render.filepath = os.path.abspath(f'../docs/renders/{n}.jpg')
 if sm:

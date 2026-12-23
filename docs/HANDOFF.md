@@ -7,7 +7,11 @@ Updated 23 December 2026. The sister site, https://github.com/7YMERA/ktmselat-my
 This project has its own agent. KTM Selat is worked on separately, in https://github.com/7YMERA/ktmselat-my. Work only in this repo; read the other one for reference.
 
 - The site is live at https://lrtlaluanipoh-my.vercel.app. Vercel publishes `main`, so anything merged there goes public
-- All nine rail stations are full stations: two tracks, two low platforms, level crossing, tickets, amenities, street life. Najmi asked for all nine on 23 December 2026
+- All nine rail stations are full stations: two tracks, two low platforms, gates, amenities, an arrival plaza and street life
+- **How you cross** (Najmi, 23 December 2026): go up or down first, through one wide gate row in the middle, then choose a platform. Decks at Menglembu, Lahat, Tronoh, UTP, Seri Iskandar and UiTM Perak; underground gates in a sunken court at Pusing; ground level at Siputeh, which is small. **Najmi loves the level crossing with the barriers: keep it at Ipoh, Pusing and Siputeh**
+- **Ipoh is the interchange** (Najmi's favourite idea, 23 December 2026). The LRT comes out of a tunnel and ends at buffers in a sunken garden, 5 m down. You walk round the end of the tracks to either platform. The gates lead into one hall, with stairs and lifts up to the KTM and ETS platforms beside the 1917 station. In the code it is `term` in `STYLE` and `terminus`. Not designed yet: how KTM tickets are checked, and where the tunnel starts
+- **No round plate** on the website: the land carries on to the horizon. Najmi wants everything outside the station kept light, so phones don't lag
+- The list of changes shared with KTM Selat is `docs/CHANGES-FROM-KTM-SELAT.md` on the branch `claude/intelligent-carson-1jxvs9`. Done here: 1 to 4 and 11. Still to do: zooms with captions, the route strip and the progress map. Najmi hasn't picked yet: globe map, scroll intro, logo
 - The "Early concepts" page (`#concepts`) shows every design stage, oldest first. Najmi wants old designs kept there so they can look back. **Add new sheets to it, and never delete old ones**
 
 ## Start here: builder tasks
@@ -19,7 +23,8 @@ This project has its own agent. KTM Selat is worked on separately, in https://gi
 | 3 | Does the gazetted city plan keep the LRT routes? | **Open.** Ask the city council. See section 4 |
 | 4 | KTM Selat shows a copy of the Seri Iskandar model | **To do there.** Ours has changed, so its copy is now the old version |
 | 5 | Check the local details with people in each town | **To do.** See section 7 |
-| 6 | Full stations, early concepts page, smaller models, memory limit, pinch fix, sharing image, icon, student numbers, plan news | Done |
+| 6 | Zooms with short captions, a route line in the bottom strip, and a progress map under the station text | **To do** |
+| 7 | Full stations, decks and sunken courts, land to the horizon, early concepts page, smaller models, memory limit, pinch fix, sharing image, icon, student numbers, plan news | Done |
 
 **Ask Najmi before doing these**
 
@@ -91,9 +96,11 @@ A tin line ran from Ipoh to Tronoh. Ipoh to Tronoh opened on 15 October 1908, an
 
 | Part | How it works here |
 |---|---|
-| `STYLE` | One line per station: size, colours, roof type. `gates` only at Ipoh. `small` gives a shelter and route map in place of toilets and surau (Menglembu, Lahat, Pusing, Siputeh). `halt` gives one machine and no counter (Siputeh). `board` sets the destinations shown |
+| `STYLE` | One line per station: size, colours, roof type, and `deck`, `under` or `level` for how you cross. `small` gives a shelter and route map in place of toilets and surau (Menglembu, Lahat, Pusing, Siputeh). `halt` gives machines and no counter (Siputeh). `board` sets the destinations shown |
 | `railway`, `crossing`, `wires` | Two tracks at z 15 and 19.2, platforms at z 8 to 13.1 and 21.1 to 25, 0.5 m high |
-| `tickets`, `amenities` | The wings to the right and left of each main building |
+| `deck`, `under`, `level` | The three ways to cross. Deck floor at 6.9 m, underground floor at -5 m. On deck stations the main building from `B` is lifted onto the deck |
+| `gateRow`, `plaza`, `gerbang` | Gates with machines on one side and the counter on the other; drop-off, parking and entrance arch on the town side |
+| `amenities` | The wing to the left of each main building |
 | `B` | The main buildings and scenery |
 | `life` | Traffic, people and one local scene per station |
 
@@ -101,10 +108,12 @@ A tin line ran from Ipoh to Tronoh. Ipoh to Tronoh opened on 15 October 1908, an
 
 - By hand: open `blender/blend/<slug>.blend`, edit, and export a GLB to `models/<slug>.glb`
 - By script: edit `blender/stations.js`, then from `blender/` run `python3 export_drafts.py "Tronoh"` and `python3 build.py tronoh 40 --force`. This overwrites the `.blend`, so never use `--force` on one that was edited by hand
-- `build.py` needs `bpy` (`pip install bpy`, 5.3 used). It writes the model and three pictures: `<slug>.jpg`, `-close` and `-local`
+- `build.py` needs `bpy` (`pip install bpy`, 5.3 used). It writes the model and four pictures: `<slug>.jpg`, `-close` (gates), `-arrive` and `-local`
 - Then shrink it: `npx gltfpack@1.3 -i <slug>.glb -o small.glb -cc -km -vpf -ce ext`, and replace the original. Keep `-km` (lamps and plants are found by material name) and `-vpf` (plants sway in metres). Aim for 5 MB or less
 - `thumbs/` are crops of `docs/renders/`; remake them if a station changes a lot
-- **Model rules the site relies on:** disk radius 40 m, station centred, track in front. Materials named `glow` light up in the evening, and `plants` sway
+- **Model rules the site relies on:** disk radius 40 m, station centred, track in front. Ipoh also has a square block in front for the LRT court, and `index.html` cuts the land open there. Materials named `glow` light up in the evening, and `plants` sway
+
+**The land outside the model** is drawn by `land` in `index.html`, with one line per station in `AREA` (rows of buildings, lakes, trees, hills). It uses simple shapes drawn in groups, with no shadows and no downloads. Keep it that way: it adds about 65,000 to 85,000 triangles and 35 draw calls to a station of 250,000 to 575,000 and 600 to 1,300. Phones draw at 1.6 times resolution at most. The surroundings suit each town but are not a survey
 
 **Quality standard:** the `reference` branch (`reference/README.md`): soft edges, real plant shapes, two-tone ground, people and things that belong to the place, warm low sun. Match the quality, not the colours.
 
@@ -114,6 +123,8 @@ A tin line ran from Ipoh to Tronoh. Ipoh to Tronoh opened on 15 October 1908, an
 - **Station ideas and local details are unverified.** Check them with people in each town
 - **Imagined, not facts:** the Tronoh dredge, roasting and drying groundnuts at the Menglembu station, the student solar car and robot at UTP, the ore wagons at Lahat, and the food stalls. No source was found for these exact scenes
 - **Backed by a source** (section 9, read as search extracts, not full pages): Ipoh's 1917 station; Menglembu's groundnut trade; the old railway through Siputeh; Tronoh's mines, the palong and dulang washing in the Kinta Valley; art and design courses at UiTM Seri Iskandar. Nothing specific to Lahat or Pusing beyond the tin trade was checked
+- **Ipoh's level crossing is now across the KTM and ETS tracks.** It stays because Najmi loves it, but a real main line may not allow one. The model only shows the idea
+- **Underground at Ipoh and Pusing needs a ground study.** Limestone can hide caves, and basements can flood. This is general knowledge, not a survey of either site. If it fails, use a deck
 - **The old Ipoh station and the Tronoh dredge are simplified from general knowledge**, not measured or traced
 - **Don't copy UTP's or UiTM's buildings or logos.** The models don't
 - **Satellite imagery:** confirm Esri's terms for a public site

@@ -9,7 +9,7 @@
    "lon": 101.0735,
    "lat": 4.597,
    "km_from_ipoh": 0,
-   "building": "A low glass hall that stays below the white station of 1917 and lets it be the main view.",
+   "building": "The LRT stops in a sunken garden at the end of its tunnel. KTM and ETS stay up beside the white station of 1917, one hall away.",
    "walls": "Hawkers, miners and artists, painted by people from the city.",
    "cool_spots": "Old Town streets, white coffee and the limestone cave temples.",
    "transfer": "Change here for ETS and KTM"
@@ -20,7 +20,7 @@
    "lon": 101.048,
    "lat": 4.566,
    "km_from_ipoh": 5,
-   "building": "Two groundnut-shell roofs, after the snack the town is known for.",
+   "building": "Two groundnut-shell roofs, after the snack the town is known for, on a deck above the tracks.",
    "walls": "Groundnut factory workers and their families.",
    "cool_spots": "The Kledang Hill climb and the old town shophouses.",
    "transfer": null
@@ -31,7 +31,7 @@
    "lon": 101.04,
    "lat": 4.542,
    "km_from_ipoh": 7,
-   "building": "A corrugated mine shed with a sawtooth roof that lets the daylight in.",
+   "building": "A mine shed lifted above the tracks, with a sawtooth roof that lets the daylight in.",
    "walls": "Railway workers and mine workers.",
    "cool_spots": "Old mining lakes, with the heritage town of Papan close by.",
    "transfer": null
@@ -42,7 +42,7 @@
    "lon": 101.011,
    "lat": 4.495,
    "km_from_ipoh": 14,
-   "building": "The station is the ground floor of a shophouse row, under a tin-coloured roof.",
+   "building": "A shophouse row with coffee tables downstairs. The gates are underground, in a sunken court.",
    "walls": "Mining families and the cooks who fed them.",
    "cool_spots": "Old town food, with tables spilling out by the platform.",
    "transfer": null
@@ -53,7 +53,7 @@
    "lon": 100.993,
    "lat": 4.46,
    "km_from_ipoh": 18,
-   "building": "A small timber halt, like something from the 1908 branch line.",
+   "building": "A small timber halt, like something from the 1908 branch line. You cross the tracks on foot, at the barriers.",
    "walls": "Left blank on purpose. Residents choose what goes here.",
    "cool_spots": "Traces of the old railway, if any can still be found.",
    "transfer": null
@@ -64,7 +64,7 @@
    "lon": 100.993,
    "lat": 4.421,
    "km_from_ipoh": 22,
-   "building": "A roof shaped like a palong, the long timber sluice miners used to wash tin from gravel.",
+   "building": "A high deck under a palong, the long timber sluice miners used to wash tin from gravel.",
    "walls": "Tin miners, dredge crews and their families.",
    "cool_spots": "A floating tin dredge on the lake. The one in this model is imagined.",
    "transfer": null
@@ -75,7 +75,7 @@
    "lon": 100.98,
    "lat": 4.384,
    "km_from_ipoh": 27,
-   "building": "A thin solar roof on timber branches, tucked in the trees. It doesn't copy the campus.",
+   "building": "A deck in the trees, with study tables under a solar roof on timber branches. It doesn't copy the campus.",
    "walls": "Student inventors and what they built.",
    "cool_spots": "Lakeside paths, bike parking and shaded study tables.",
    "transfer": null
@@ -86,7 +86,7 @@
    "lon": 100.975,
    "lat": 4.359,
    "km_from_ipoh": 30,
-   "building": "One wide sun canopy over timber steps, where students can sit and study.",
+   "building": "One wide sun canopy over a deck with timber steps for studying. Express buses wait right behind it.",
    "walls": "Students, and the locals who host them.",
    "cool_spots": "Food stalls, lakes and evening cycling.",
    "transfer": "Change here for the express bus to Manjung"
@@ -97,7 +97,7 @@
    "lon": 100.957,
    "lat": 4.354,
    "km_from_ipoh": 32,
-   "building": "An open-air gallery. Every wall is a frame for student work.",
+   "building": "An open-air gallery on a deck. Every wall is a frame for student work.",
    "walls": "It changes each semester, chosen by art and design students.",
    "cool_spots": "Student stalls, sculpture and the lake.",
    "transfer": null
