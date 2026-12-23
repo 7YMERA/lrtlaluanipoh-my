@@ -1,4 +1,4 @@
-# LRT Laluan Kinta
+# LRT Laluan Ipoh
 
 A concept light rail from Ipoh to Seri Iskandar, with an express bus on to Manjung. An independent idea by Najmi, not an official project.
 

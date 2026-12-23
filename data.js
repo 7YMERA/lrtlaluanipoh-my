@@ -1,4 +1,4 @@
-window.KINTA={
+window.IPOH={
  "S": [
   {
    "n": "Ipoh",

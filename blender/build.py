@@ -1,4 +1,4 @@
-"""Build one Laluan Kinta station in Blender: import the draft, bevel, tidy, light, render, save .blend and export GLB.
+"""Build one Laluan Ipoh station in Blender: import the draft, bevel, tidy, light, render, save .blend and export GLB.
 Run from blender/:  pip install bpy && python3 build.py <station-slug> [samples]
 Reads draft/, writes blend/, ../models/ and ../docs/renders/"""
 import bpy, sys, math, os, time

@@ -1,4 +1,4 @@
-# LRT Laluan Kinta
+# LRT Laluan Ipoh
 
 Read `docs/HANDOFF.md` first. It has the story, decisions and next steps.
 

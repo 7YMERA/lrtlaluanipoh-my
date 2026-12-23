@@ -1,4 +1,4 @@
-# LRT Laluan Kinta handoff
+# LRT Laluan Ipoh handoff
 
 Updated 23 December 2026. The first version of the site is built, with all nine stations in 3D. The sister site, https://github.com/7YMERA/ktmselat-my, has the story of the wider network.
 
@@ -8,9 +8,9 @@ Updated 23 December 2026. The first version of the site is built, with all nine 
 2. Najmi said it should be **its own service with transfers, like Chan Sow Lin**, on the ground, mainly for students.
 3. He extended it to **Manjung to Ipoh, on the ground like LRT Ampang**, as "LRT Ipoh", with its own website.
 4. A check found that **Ipoh already has a draft LRT plan**, so "LRT Ipoh" sounds like the city's project, and a fast train over all 70 km is hard to justify at the quieter Manjung end.
-5. Najmi approved the revised version below and chose the name **LRT Laluan Kinta**.
+5. Najmi approved the revised version below. It was briefly "LRT Laluan Kinta"; he chose **LRT Laluan Ipoh** because people recognise Ipoh. It also matches the repo name.
 
-The repo is still called `lrtlaluanipoh-my`. Rename it and the Vercel address if you want them to match.
+Since the name is close to the city's own plan, always keep the "Independent concept, not an official project" line.
 
 ## 2. The line
 
