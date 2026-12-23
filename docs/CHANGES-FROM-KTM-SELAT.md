@@ -5,7 +5,8 @@ Najmi asked for these on KTM Selat on 23 December 2026, then asked for the same 
 ## The list
 
 1. **Full stations.** Two tracks, ticket counter, amenities, and the parts a real station has.
-2. **Gates in the middle.** A wide row of ticket gates sits in the middle of the station. The counter and ticket machines go to the left or right of it. Every station needs gates that are easy to see. Check that a parked train or a roof doesn't hide them.
+2. **Gates in the middle.** A wide row of ticket gates sits in the middle of the station. The counter and ticket machines go to the left or right of it. Every station needs gates that are easy to see. Check that a parked train or a roof doesn't hide them. Keep them well back from the platform edge: Najmi noticed ours were too close. KTM Selat now has about 5 m of open platform in front of them, and rows of covered seats behind them.
+   **Seats on the platforms too, with disabled people in mind.** Sheltered seats, priority seats with armrests, marked wheelchair spaces, and a tactile path from the wide gate, all clear of the tactile strip.
 3. **A proper arrival side.** "Entry" also means where people first come in: a gerbang with the station name, parking for cars and motorbikes, a drop-off, and a clear path to the gates. Check that nobody has to cross the tracks to reach the gates.
 4. **The whole area, not a circle.** On the station page, the land carries on to the horizon in place of the round base: fields, town, trees, road and tracks. Najmi said to try this first.
 5. **Zooms.** Close views that show each station's personality, like the MRT Felda Bukit Ramun pictures: the building, the walls, the gates, the arrival side and local life, each with a short caption.
