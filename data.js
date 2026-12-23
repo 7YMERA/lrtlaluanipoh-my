@@ -44,7 +44,7 @@ window.IPOH={
    "n": "Siputeh",
    "x": 70.152,
    "y": 36.997,
-   "b": "A small timber halt, like something from the 1909 branch line.",
+   "b": "A small timber halt, like something from the 1908 branch line.",
    "w": "Left blank on purpose. Residents choose what goes here.",
    "s": "Traces of the old railway, if any can still be found.",
    "line": "",
