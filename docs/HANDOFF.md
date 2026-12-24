@@ -13,6 +13,9 @@ This project has its own agent. KTM Selat is worked on separately, in https://gi
 - **No round plate** on the website: the land carries on to the horizon. Najmi wants everything outside the station kept light, so phones don't lag
 - The list of changes shared with KTM Selat is `docs/CHANGES-FROM-KTM-SELAT.md` on the branch `claude/intelligent-carson-1jxvs9`. Done here: 1 to 7 and 11. Najmi hasn't picked yet: globe map, scroll intro, logo
 - **Every platform is made with disabled people in mind** (Najmi, 23 December 2026): shelter, priority seats with armrests, marked wheelchair spaces, and a tactile path from the wide gate. Keep this on every station
+- **Every station has a pick-up loop** (Najmi, 24 December 2026: "should have a road to pick up"): in from the road, a covered drop-off kerb on the left, round a planted island and back out, with an accessible bay on the far side. A road must never just stop at a station
+- The pictures in `docs/renders/` and the small station thumbnails were made before the pick-up loops and the UTP move. Render them again when convenient
+- **UTP's station is inside the campus** (Najmi, an alumnus, 24 December 2026). It sits at about 4.382 N, 100.9718 E, on wooded land across the main campus road from the Learning Hub, checked on satellite pictures and OpenStreetMap. Chancellor Hall is about 200 m away and Village 1 about 650 m, in a straight line. The detour adds about half a kilometre. A covered walk leads to student villages. The land's real status is unknown, and it would need UTP's agreement
 - The "Early concepts" page (`#concepts`) shows every design stage, oldest first. Najmi wants old designs kept there so they can look back. **Add new sheets to it, and never delete old ones**
 
 ## Start here: builder tasks
@@ -99,7 +102,8 @@ A tin line ran from Ipoh to Tronoh. Ipoh to Tronoh opened on 15 October 1908, an
 | `STYLE` | One line per station: size, colours, roof type, and `deck`, `under` or `level` for how you cross. `small` gives a shelter and route map in place of toilets and surau (Menglembu, Lahat, Pusing, Siputeh). `halt` gives machines and no counter (Siputeh). `board` sets the destinations shown |
 | `railway`, `crossing`, `wires` | Two tracks at z 15 and 19.2, platforms at z 8 to 13.1 and 21.1 to 25, 0.5 m high |
 | `deck`, `under`, `level` | The three ways to cross. Deck floor at 6.9 m, underground floor at -5 m. On deck stations the main building from `B` is lifted onto the deck |
-| `gateRow`, `plaza`, `gerbang` | Gates with machines on one side and the counter on the other; drop-off, parking and entrance arch on the town side |
+| `gateRow`, `plaza`, `gerbang` | Gates with machines on one side and the counter on the other; forecourt and entrance arch on the town side |
+| `pickup`, `covered` | The pick-up loop on every forecourt; UTP's covered walk. Keep x above 8.9 and z from -7 to 6 clear on deck stations |
 | `rest`, `priority`, `bay`, `guide` | A place to wait with ordinary seats, two priority seats and a wheelchair space; `guide` lays the tactile path. Seats face the trains |
 | `amenities` | The wing to the left of each main building |
 | `B` | The main buildings and scenery |
@@ -124,7 +128,7 @@ A tin line ran from Ipoh to Tronoh. Ipoh to Tronoh opened on 15 October 1908, an
 
 - **"LRT" is what Prasarana calls its lines.** Avoid its logos and colours, and keep the "Independent concept" line on the landing page
 - **Station ideas and local details are unverified.** Check them with people in each town
-- **Imagined, not facts:** the Tronoh dredge, roasting and drying groundnuts at the Menglembu station, the student solar car and robot at UTP, the ore wagons at Lahat, and the food stalls. No source was found for these exact scenes
+- **Imagined, not facts:** the student village buildings and covered walk at UTP, the Tronoh dredge, roasting and drying groundnuts at the Menglembu station, the student solar car and robot at UTP, the ore wagons at Lahat, and the food stalls. No source was found for these exact scenes
 - **Backed by a source** (section 9, read as search extracts, not full pages): Ipoh's 1917 station; Menglembu's groundnut trade; the old railway through Siputeh; Tronoh's mines, the palong and dulang washing in the Kinta Valley; art and design courses at UiTM Seri Iskandar. Nothing specific to Lahat or Pusing beyond the tin trade was checked
 - **Ipoh's level crossing is now across the KTM and ETS tracks.** It stays because Najmi loves it, but a real main line may not allow one. The model only shows the idea
 - **Underground at Ipoh and Pusing needs a ground study.** Limestone can hide caves, and basements can flood. This is general knowledge, not a survey of either site. If it fails, use a deck

@@ -72,13 +72,13 @@
   {
    "name": "UTP",
    "slug": "utp",
-   "lon": 100.98,
-   "lat": 4.384,
+   "lon": 100.9718,
+   "lat": 4.382,
    "km_from_ipoh": 27,
-   "building": "A deck in the trees, with study tables under a solar roof on timber branches. It doesn't copy the campus.",
+   "building": "A deck in the trees, inside the campus, with study tables under a solar roof on timber branches. It doesn't copy UTP's buildings.",
    "walls": "Student inventors and what they built.",
    "cool_spots": "Lakeside paths, bike parking and shaded study tables.",
-   "transfer": null
+   "transfer": "Inside the campus, near the student villages"
   },
   {
    "name": "Seri Iskandar",
