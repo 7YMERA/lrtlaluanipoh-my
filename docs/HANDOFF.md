@@ -11,7 +11,8 @@ This project has its own agent. KTM Selat is worked on separately, in https://gi
 - **How you cross** (Najmi, 23 December 2026): go up or down first, through one wide gate row in the middle, then choose a platform. Decks at Menglembu, Lahat, Tronoh, UTP, Seri Iskandar and UiTM Perak; underground gates in a sunken court at Pusing; ground level at Siputeh, which is small. **Najmi loves the level crossing with the barriers: keep it at Ipoh, Pusing and Siputeh**
 - **Ipoh is the interchange** (Najmi's favourite idea, 23 December 2026). The LRT comes out of a tunnel and ends at buffers in a sunken garden, 5 m down. You walk round the end of the tracks to either platform. The gates lead into one hall, with stairs and lifts up to the KTM and ETS platforms beside the 1917 station. In the code it is `term` in `STYLE` and `terminus`. Not designed yet: how KTM tickets are checked, and where the tunnel starts
 - **No round plate** on the website: the land carries on to the horizon. Najmi wants everything outside the station kept light, so phones don't lag
-- The list of changes shared with KTM Selat is `docs/CHANGES-FROM-KTM-SELAT.md` on the branch `claude/intelligent-carson-1jxvs9`. Done here: 1 to 4 and 11. Still to do: zooms with captions, the route strip and the progress map. Najmi hasn't picked yet: globe map, scroll intro, logo
+- The list of changes shared with KTM Selat is `docs/CHANGES-FROM-KTM-SELAT.md` on the branch `claude/intelligent-carson-1jxvs9`. Done here: 1 to 7 and 11. Najmi hasn't picked yet: globe map, scroll intro, logo
+- **Every platform is made with disabled people in mind** (Najmi, 23 December 2026): shelter, priority seats with armrests, marked wheelchair spaces, and a tactile path from the wide gate. Keep this on every station
 - The "Early concepts" page (`#concepts`) shows every design stage, oldest first. Najmi wants old designs kept there so they can look back. **Add new sheets to it, and never delete old ones**
 
 ## Start here: builder tasks
@@ -23,8 +24,7 @@ This project has its own agent. KTM Selat is worked on separately, in https://gi
 | 3 | Does the gazetted city plan keep the LRT routes? | **Open.** Ask the city council. See section 4 |
 | 4 | KTM Selat shows a copy of the Seri Iskandar model | **To do there.** Ours has changed, so its copy is now the old version |
 | 5 | Check the local details with people in each town | **To do.** See section 7 |
-| 6 | Zooms with short captions, a route line in the bottom strip, and a progress map under the station text | **To do** |
-| 7 | Full stations, decks and sunken courts, land to the horizon, early concepts page, smaller models, memory limit, pinch fix, sharing image, icon, student numbers, plan news | Done |
+| 6 | Accessible platforms, close-up stops, route strip, progress map, full stations, decks and sunken courts, land to the horizon, early concepts page, smaller models, memory limit, pinch fix, sharing image, icon, student numbers, plan news | Done |
 
 **Ask Najmi before doing these**
 
@@ -100,6 +100,7 @@ A tin line ran from Ipoh to Tronoh. Ipoh to Tronoh opened on 15 October 1908, an
 | `railway`, `crossing`, `wires` | Two tracks at z 15 and 19.2, platforms at z 8 to 13.1 and 21.1 to 25, 0.5 m high |
 | `deck`, `under`, `level` | The three ways to cross. Deck floor at 6.9 m, underground floor at -5 m. On deck stations the main building from `B` is lifted onto the deck |
 | `gateRow`, `plaza`, `gerbang` | Gates with machines on one side and the counter on the other; drop-off, parking and entrance arch on the town side |
+| `rest`, `priority`, `bay`, `guide` | A place to wait with ordinary seats, two priority seats and a wheelchair space; `guide` lays the tactile path. Seats face the trains |
 | `amenities` | The wing to the left of each main building |
 | `B` | The main buildings and scenery |
 | `life` | Traffic, people and one local scene per station |
@@ -114,6 +115,8 @@ A tin line ran from Ipoh to Tronoh. Ipoh to Tronoh opened on 15 October 1908, an
 - **Model rules the site relies on:** disk radius 40 m, station centred, track in front. Ipoh also has a square block in front for the LRT court, and `index.html` cuts the land open there. Materials named `glow` light up in the evening, and `plants` sway
 
 **The land outside the model** is drawn by `land` in `index.html`, with one line per station in `AREA` (rows of buildings, lakes, trees, hills). It uses simple shapes drawn in groups, with no shadows and no downloads. Keep it that way: it adds about 65,000 to 85,000 triangles and 35 draw calls to a station of 250,000 to 575,000 and 600 to 1,300. Phones draw at 1.6 times resolution at most. The surroundings suit each town but are not a survey
+
+**The station page.** `tourOf` in `index.html` lists the close-up stops for each station: title, caption, camera and what it looks at, in metres. `LIFE` holds the local scene. Captions only describe what is in the model. If a model changes, check its stops again. The strip and the progress map are built from `data.js`; bus stops in the strip open the map
 
 **Quality standard:** the `reference` branch (`reference/README.md`): soft edges, real plant shapes, two-tone ground, people and things that belong to the place, warm low sun. Match the quality, not the colours.
 
