@@ -33,3 +33,14 @@ Items 2 to 7 are still being built on the branch `claude/intelligent-carson-1jxv
 
 - Which of 8, 9 and 10 to do here. They were asked for on KTM Selat, and this site may want its own version.
 - Before merging into `main`, because that updates the live site.
+
+## Train icon for signs: L1, picked by Najmi
+
+A train coming out of Ipoh's limestone hills, with "Ipoh" underneath. It is the partner to KTM Selat's tiger icon.
+
+- `concepts/train-icon-L1.svg`: main version. `concepts/train-icon-L1-small.svg`: simpler, for about 48 px and below.
+- `concepts/train-icons.jpg`: the sheet with all three options, for the early concepts page.
+- Colours: grey `#5f6b70`, white, and lamps `#f0b429`. Keep it off red, so it isn't mixed up with KTM Selat's orange-red `#d9482b`.
+- On a sign: a grey pill with the icon and "Ipoh" in white, next to "LRT Laluan Ipoh" and "LRT IPOH LINE".
+- It is an original drawing. Don't copy the train icon used on real Klang Valley signs.
+- Najmi hasn't said whether it should also replace the site's current logo, `icon.svg`. Ask first.
